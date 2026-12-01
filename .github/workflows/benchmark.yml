@@ -1,0 +1,37 @@
+name: Test and reproduce
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install '.[botorch,dev]'
+      - run: python -m pytest -q
+      - run: python -m environments.buchwald data/buchwald.csv
+      - run: adaptive-scientist --dataset synthetic --out runs/synthetic
+      - run: adaptive-scientist --dataset buchwald --seeds 30 --out runs/buchwald
+      - uses: actions/upload-artifact@v4
+        with:
+          name: botorch-benchmarks
+          path: |
+            runs/**/*.pdf
+            runs/**/*.svg
+            runs/**/run.json
+            runs/**/*summary.csv
+            runs/**/paired_transfer.csv

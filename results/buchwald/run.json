@@ -1,0 +1,27 @@
+{
+  "dataset": "buchwald",
+  "run": {
+    "initial": 5,
+    "steps": 25,
+    "seeds": 30,
+    "holdout_fraction": 0.2,
+    "regret_tolerance": 0.05,
+    "backend": "numpy"
+  },
+  "gp": {
+    "lengthscale": 1.2,
+    "residual_sd": 0.16,
+    "intercept_sd": 0.25,
+    "noise_sd": 0.04,
+    "rho_sd": 1.0
+  },
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.15",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2"
+  },
+  "data_sha256": "fe310b50897e97578078558909efc2edaa7b98ad8939b1caad740a718398ed62"
+}

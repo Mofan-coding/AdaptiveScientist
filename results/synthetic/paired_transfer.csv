@@ -1,0 +1,7 @@
+scenario,strategy,mean_delta,ci_low,ci_high,negative_transfer_rate
+helpful,fixed_prior_bo,0,0,0,0
+helpful,adaptive_prior_bo,0,0,0,0
+imperfect,fixed_prior_bo,-0.00051803623,-0.0026843401,0.0011302314,0.05
+imperfect,adaptive_prior_bo,0.00085559164,-0.0025337992,0.0049500331,0.1
+misleading,fixed_prior_bo,0.011488224,0.00034036791,0.025246233,0.2
+misleading,adaptive_prior_bo,0.0006793191,0,0.0020379573,0.05

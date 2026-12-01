@@ -1,0 +1,3 @@
+scenario,strategy,mean_delta,ci_low,ci_high,negative_transfer_rate
+buchwald,fixed_prior_bo,-0.0038058029,-0.010534415,0.0013819133,0.033333333
+buchwald,adaptive_prior_bo,-0.0079387125,-0.018110427,0.00022748038,0.033333333

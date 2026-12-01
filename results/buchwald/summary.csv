@@ -1,0 +1,6 @@
+scenario,strategy,seeds,mean_best,mean_regret,hit_rate,median_budget_given_hit,median_runtime_seconds
+buchwald,random,30,0.67686718,0.048818046,0.63333333,14,0.000265563
+buchwald,greedy,30,0.70663877,0.019046452,0.86666667,8,0.00662825
+buchwald,standard_bo,30,0.71158813,0.014097097,0.9,8,0.0069300625
+buchwald,fixed_prior_bo,30,0.71539393,0.010291294,0.93333333,6,0.007015333
+buchwald,adaptive_prior_bo,30,0.71952684,0.0061583841,0.96666667,6,0.006561396
